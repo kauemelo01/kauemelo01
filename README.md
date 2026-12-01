@@ -38,7 +38,7 @@ The Sun-centred picture of the solar system is a choice of reference frame, not 
 
 - **544 solar system objects.** Explore the Sun, 8 planets, 470 moons, dwarf planets, asteroids, centaurs and comets, with orbits from NASA/JPL data or published papers. Seven ring systems are shown at their true radii.
 - **Catalogue Menu with 703 entries.** Browse bodies, ring systems, sky objects and constellations, each with a picture and a short description.
-- **Real surfaces:** spacecraft maps of the Sun, the planets, the Moon, Ceres, Vesta and 18 major moons; each object's card says whether its surface is real photos, a partial map or a painted illustration.
+- **Real surfaces:** spacecraft maps of the Sun, the planets, the Moon, Ceres, Vesta and 18 major moons; each object's card identifies a spacecraft map, partial map or painted illustration.
 - **Cited data:** every object links to its JPL Horizons/SBDB and NASA references, with documented known issues and limitations; built with three.js and no build step.
 
 <a href="https://kauemelo01.github.io/Solar-System-Explorer/">Open the app</a> · <a href="https://github.com/kauemelo01/Solar-System-Explorer">Source</a>
