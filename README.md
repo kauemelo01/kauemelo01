@@ -7,7 +7,7 @@
 <p align="center">
   <a href="mailto:kaue.cmelo@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
   <a href="https://www.linkedin.com/in/kau%C3%AA-melo-653295128/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://kauemelo01.github.io/Solar-System-Explorer/"><img src="assets/badges/solar-system-explorer-live.svg" alt="Solar System Explorer (live)"></a>
+  <a href="https://kauemelo01.github.io/Solar-System-Explorer/"><img src="assets/badges/sun-in-motion-live.svg" alt="Sun In Motion (live)"></a>
   <a href="https://primeradiant.zenus.systems"><img src="assets/badges/prime-radiant-live.svg" alt="Prime Radiant (live)"></a>
   <a href="https://solaria.zenus.systems"><img src="assets/badges/solaria-live.svg" alt="Solaria (live)"></a>
 </p>
@@ -18,7 +18,7 @@ I'm a senior data analytics professional with more than ten years turning data i
 
 - **LatAm Senior Business Intelligence at Thermo Fisher Scientific.**
 - **AI Trainer at micro1.** Designing business scenarios (financial workbooks, cases, executive deliverables) to train and evaluate LLMs.
-- **[Solar System Explorer](https://kauemelo01.github.io/Solar-System-Explorer/).** An interactive 3D orrery of 516 real objects with NASA/JPL orbits, where any body in the solar system can be the centre.
+- **[Sun In Motion](https://kauemelo01.github.io/Solar-System-Explorer/).** Explore **544 solar system objects** in an interactive 3D orrery where any body can be the centre. The Catalogue Menu has **703 entries**.
 - **[Prime Radiant](https://primeradiant.zenus.systems).** The science core of a NASA FIRMS fire-activity app, built with [Guilherme Zeni](https://github.com/Guillhermm).
 - **[Solaria](https://solaria.zenus.systems).** A web app for exploring very large NASA images in the browser: guided Journeys, deep zoom, comparisons and multi-band views, with [Guilherme Zeni](https://github.com/Guillhermm).
 
@@ -26,17 +26,18 @@ I'm a senior data analytics professional with more than ten years turning data i
 
 <a href="https://kauemelo01.github.io/Solar-System-Explorer/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/solar-system-explorer-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/projects/solar-system-explorer-light.svg">
-    <img src="assets/projects/solar-system-explorer-light.svg" alt="Solar System Explorer" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/projects/sun-in-motion-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/projects/sun-in-motion-light.svg">
+    <img src="assets/projects/sun-in-motion-light.svg" alt="Sun In Motion" width="100%">
   </picture>
 </a>
 
-**[Solar System Explorer](https://kauemelo01.github.io/Solar-System-Explorer/)** · an interactive 3D orrery where any body can be the centre
+**[Sun In Motion](https://kauemelo01.github.io/Solar-System-Explorer/)** · an interactive 3D orrery where any body can be the centre
 
 The Sun-centred picture of the solar system is a choice of reference frame, not the only correct one. Pick any object (the Sun, the Earth, the Moon, Io, a comet) and hold it still: everything else moves relative to it, and the orbit trails redraw in that frame. Hold the Earth still and Mars' retrograde loops appear; hold Jupiter still and the Sun traces a 12-year circle.
 
-- **516 real objects:** the Sun, 8 planets, 467 natural satellites, dwarf planets, asteroids, centaurs, comets and 7 ring systems, each with orbital elements from NASA/JPL.
+- **544 solar system objects.** Explore the Sun, 8 planets, 470 moons, dwarf planets, asteroids, centaurs and comets, with orbits from NASA/JPL data or published papers. Seven ring systems are shown at their true radii.
+- **Catalogue Menu with 703 entries.** Browse bodies, ring systems, sky objects and constellations, each with a picture and a short description.
 - **Real surfaces:** spacecraft maps of the Sun, the planets, the Moon, Ceres, Vesta and 18 major moons; each object's card says whether its surface is real photos, a partial map or a painted illustration.
 - **Cited data:** every object links to its JPL Horizons/SBDB and NASA references, with documented known issues and limitations; built with three.js and no build step.
 

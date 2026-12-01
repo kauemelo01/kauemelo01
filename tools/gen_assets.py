@@ -251,7 +251,8 @@ def solaria(t):
     return svg(w, h, "Solaria: deep-zoom viewer for very large NASA images", body, t)
 
 
-# ---------------------------------------------------------------- Solar System Explorer (highlight, wide)
+# ---------------------------------------------------------------- Sun In Motion (highlight, wide)
+SUN_IN_MOTION = "Sun In Motion"
 SSE_SUN, SSE_EARTH, SSE_VENUS, SSE_MARS, SSE_MERCURY = "#fbba1f", "#4c8dff", "#e8c37a", "#f0643c", "#a8a29e"
 # (semi-major axis in AU, period in years, phase at t=0) — circular approximation of JPL mean elements
 SSE_PLANETS = {"Mercury": (0.387, 0.2408, 1.2), "Venus": (0.723, 0.6152, 0.4),
@@ -276,12 +277,13 @@ def sse_path(name, years, cx, cy, scale, frame=None, steps=900):
     return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
-def solar_system_explorer(t):
-    w, h = 1200, 420
+def sun_in_motion(t):
+    w, h = 1200, 450
     rnd = random.Random(17)
     body = grid(w, h, 30, t)
+    body += text(40, 40, SUN_IN_MOTION, 30, t["text"], 700)
     # Panel 1: hold the Sun still (heliocentric)
-    ax, ay, aw, ah = 40, 56, 330, 300
+    ax, ay, aw, ah = 40, 98, 330, 300
     cx, cy, sc = ax + aw / 2, ay + ah / 2, 47
     body += text(ax, ay - 22, "Hold the Sun still", 15, t["muted"], 600)
     body += f'<rect x="{ax}" y="{ay}" width="{aw}" height="{ah}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
@@ -297,7 +299,7 @@ def solar_system_explorer(t):
     body += f'<circle cx="{cx}" cy="{cy}" r="10" fill="{SSE_SUN}"/>\n'
     body += f'<circle cx="{cx}" cy="{cy}" r="16" fill="{SSE_SUN}" fill-opacity="0.18"/>\n'
     # Panel 2: hold the Earth still (geocentric) — Venus rose and Mars retrograde loops
-    bx, by, bw, bh = 410, 56, 430, 300
+    bx, by, bw, bh = 410, ay, 430, 300
     ex, ey, sc2 = bx + bw / 2, by + bh / 2 - 12, 47
     body += text(bx, by - 22, "Hold the Earth still", 15, t["muted"], 600)
     body += f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" fill="{t["panel"]}" stroke="{t["border"]}"/>\n'
@@ -317,9 +319,9 @@ def solar_system_explorer(t):
         body += text(lx + 15, by + bh - 12, name, 12, t["text"])
     body += text(bx + bw - 14, by + bh - 12, "Venus: 8-year rose", 12, t["muted"], 400, "end")
     # Feature panel
-    px, py = 890, 64
-    body += text(px, py - 22, "Any body as the centre", 15, t["muted"], 600)
-    feats = [("516 objects", SSE_SUN, "real orbits"), ("467 moons", SSE_VENUS, "292 at Saturn"),
+    px, py = 890, ay + 8
+    body += text(px, ay - 22, "Any body as the centre", 15, t["muted"], 600)
+    feats = [("544 objects", SSE_SUN, "real orbits"), ("470 moons", SSE_VENUS, "292 at Saturn"),
              ("1800–2050 AD", SSE_EARTH, "best accuracy"), ("JPL / NASA", SSE_MARS, "cited per object")]
     for i, (name, color, note) in enumerate(feats):
         y = py + 10 + i * 58
@@ -330,7 +332,7 @@ def solar_system_explorer(t):
     body += text(px, py + 262, "3D orrery with spacecraft maps (three.js)", 13, t["muted"])
     body += text(px, py + 284, "Orbit trails redrawn in the chosen frame", 13, t["muted"])
     body += text(px, py + 306, "Always true to scale", 13, t["muted"])
-    return svg(w, h, "Solar System Explorer: an orrery where any body can be the centre", body, t)
+    return svg(w, h, f"{SUN_IN_MOTION}: an orrery where any body can be the centre", body, t)
 
 
 # ---------------------------------------------------------------- Elasticity & WSB (Power BI)
@@ -538,7 +540,7 @@ LIVE_BADGES = {  # slug: (label, label segment width, label text length[, logo, 
     "prime-radiant": ("PRIME RADIANT", 138.25, 97.25),
     "solaria": ("SOLARIA", 94.75, 53.75),
     # no NASA logo (label starts 12px in, so segment = text + 18.5) and its own colour
-    "solar-system-explorer": ("SOLAR SYSTEM EXPLORER", 173.75, 155.25, None, "#1e3a8a"),
+    "sun-in-motion": (SUN_IN_MOTION.upper(), 101.5, 83, None, "#1e3a8a"),
 }
 
 
@@ -613,7 +615,7 @@ def main():
     (OUT / "projects").mkdir(parents=True, exist_ok=True)
     for name, t in THEMES.items():
         (OUT / f"banner-{name}.svg").write_text(banner(t), encoding="utf-8")
-        for slug, fn in [("prime-radiant", prime_radiant), ("solaria", solaria), ("solar-system-explorer", solar_system_explorer), ("trade-viz", trade_viz),
+        for slug, fn in [("prime-radiant", prime_radiant), ("solaria", solaria), ("sun-in-motion", sun_in_motion), ("trade-viz", trade_viz),
                          ("political-compass", political_compass), ("cadastro", cadastro), ("padrinhos", padrinhos),
                          ("elasticity-wsb", elasticity_wsb), ("pricing-power", pricing_power)]:
             (OUT / "projects" / f"{slug}-{name}.svg").write_text(fn(t), encoding="utf-8")
