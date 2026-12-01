@@ -251,8 +251,8 @@ def solaria(t):
     return svg(w, h, "Solaria: deep-zoom viewer for very large NASA images", body, t)
 
 
-# ---------------------------------------------------------------- Sun In Motion (highlight, wide)
-SUN_IN_MOTION = "Sun In Motion"
+# ---------------------------------------------------------------- Sol In Motion (highlight, wide)
+SOL_IN_MOTION = "Sol In Motion"
 SSE_SUN, SSE_EARTH, SSE_VENUS, SSE_MARS, SSE_MERCURY = "#fbba1f", "#4c8dff", "#e8c37a", "#f0643c", "#a8a29e"
 # (semi-major axis in AU, period in years, phase at t=0) — circular approximation of JPL mean elements
 SSE_PLANETS = {"Mercury": (0.387, 0.2408, 1.2), "Venus": (0.723, 0.6152, 0.4),
@@ -277,11 +277,11 @@ def sse_path(name, years, cx, cy, scale, frame=None, steps=900):
     return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
-def sun_in_motion(t):
+def sol_in_motion(t):
     w, h = 1200, 450
     rnd = random.Random(17)
     body = grid(w, h, 30, t)
-    body += text(40, 40, SUN_IN_MOTION, 30, t["text"], 700)
+    body += text(40, 40, SOL_IN_MOTION, 30, t["text"], 700)
     # Panel 1: hold the Sun still (heliocentric)
     ax, ay, aw, ah = 40, 98, 330, 300
     cx, cy, sc = ax + aw / 2, ay + ah / 2, 47
@@ -332,7 +332,7 @@ def sun_in_motion(t):
     body += text(px, py + 262, "3D orrery with spacecraft maps (three.js)", 13, t["muted"])
     body += text(px, py + 284, "Orbit trails redrawn in the chosen frame", 13, t["muted"])
     body += text(px, py + 306, "Always true to scale", 13, t["muted"])
-    return svg(w, h, f"{SUN_IN_MOTION}: an orrery where any body can be the centre", body, t)
+    return svg(w, h, f"{SOL_IN_MOTION}: an orrery where any body can be the centre", body, t)
 
 
 # ---------------------------------------------------------------- Elasticity & WSB (Power BI)
@@ -540,7 +540,7 @@ LIVE_BADGES = {  # slug: (label, label segment width, label text length[, logo, 
     "prime-radiant": ("PRIME RADIANT", 138.25, 97.25),
     "solaria": ("SOLARIA", 94.75, 53.75),
     # no NASA logo (label starts 12px in, so segment = text + 18.5) and its own colour
-    "sun-in-motion": (SUN_IN_MOTION.upper(), 101.5, 83, None, "#1e3a8a"),
+    "sol-in-motion": (SOL_IN_MOTION.upper(), 101.5, 83, None, "#1e3a8a"),
 }
 
 
@@ -615,7 +615,7 @@ def main():
     (OUT / "projects").mkdir(parents=True, exist_ok=True)
     for name, t in THEMES.items():
         (OUT / f"banner-{name}.svg").write_text(banner(t), encoding="utf-8")
-        for slug, fn in [("prime-radiant", prime_radiant), ("solaria", solaria), ("sun-in-motion", sun_in_motion), ("trade-viz", trade_viz),
+        for slug, fn in [("prime-radiant", prime_radiant), ("solaria", solaria), ("sol-in-motion", sol_in_motion), ("trade-viz", trade_viz),
                          ("political-compass", political_compass), ("cadastro", cadastro), ("padrinhos", padrinhos),
                          ("elasticity-wsb", elasticity_wsb), ("pricing-power", pricing_power)]:
             (OUT / "projects" / f"{slug}-{name}.svg").write_text(fn(t), encoding="utf-8")
